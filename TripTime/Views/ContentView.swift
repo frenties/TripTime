@@ -6,12 +6,14 @@ import OpenAPIURLSession
 struct ContentView: View {
     
     // MARK: - Constants
+    
     private static let logger = Logger(
         subsystem: Bundle.main.bundleIdentifier ?? AppConstants.Logging.defaultSubsystem,
         category: AppConstants.Logging.networkTestCategory
     )
     
     // MARK: - Body
+    
     var body: some View {
         VStack(spacing: AppConstants.UI.defaultStackSpacing) {
             Image(systemName: "globe")
@@ -26,9 +28,8 @@ struct ContentView: View {
     }
     
     // MARK: - Private Methods
+    
     private func testAllServices() async {
-        let apiKey = APITestConfig.apiKey
-        
         guard let serverURL = try? Servers.Server1.url() else {
             Self.logger.fault("Invalid server URL")
             return
@@ -36,13 +37,14 @@ struct ContentView: View {
         
         let client = Client(
             serverURL: serverURL,
-            transport: URLSessionTransport()
+            transport: URLSessionTransport(),
+            middlewares: [AuthenticationMiddleware(apiKey: APITestConfig.apiKey)]
         )
         
         var lastThreadUid: String?
         
         await executeRequest("1. NearestStations") {
-            let service = NearestStationsService(client: client, apikey: apiKey)
+            let service = NearestStationsService(client: client)
             let result = try await service.getNearestStations(
                 lat: APITestConfig.spbLat,
                 lng: APITestConfig.spbLng,
@@ -53,7 +55,7 @@ struct ContentView: View {
         }
         
         await executeRequest("2. SearchSegments") {
-            let service = SearchSegmentsService(client: client, apikey: apiKey)
+            let service = SearchSegmentsService(client: client)
             let result = try await service.getSchedualBetweenStations(
                 from: APITestConfig.spbCityCode,
                 to: APITestConfig.petrozavodskCityCode
@@ -63,7 +65,7 @@ struct ContentView: View {
         }
         
         await executeRequest("3. StationSchedule") {
-            let service = StationScheduleService(client: client, apikey: apiKey)
+            let service = StationScheduleService(client: client)
             let result = try await service.getStationSchedule(
                 station: APITestConfig.ladozhskyStationCode
             )
@@ -78,7 +80,7 @@ struct ContentView: View {
                 Self.logger.warning("4. RouteStations: missing thread uid")
                 return
             }
-            let service = RouteStationsService(client: client, apikey: apiKey)
+            let service = RouteStationsService(client: client)
             let result = try await service.getRouteStations(
                 uid: uid,
                 from: APITestConfig.ladozhskyStationCode,
@@ -90,7 +92,7 @@ struct ContentView: View {
         }
         
         await executeRequest("5. NearestCity") {
-            let service = NearestCityService(client: client, apikey: apiKey)
+            let service = NearestCityService(client: client)
             let result = try await service.getNearestCity(
                 lat: APITestConfig.sortavalaLat,
                 lng: APITestConfig.sortavalaLng
@@ -99,7 +101,7 @@ struct ContentView: View {
         }
         
         await executeRequest("6. CarrierInfo") {
-            let service = CarrierInfoService(client: client, apikey: apiKey)
+            let service = CarrierInfoService(client: client)
             let result = try await service.getCarrierInfo(
                 code: APITestConfig.rzdCarrierCode
             )
@@ -108,14 +110,14 @@ struct ContentView: View {
         }
         
         await executeRequest("7. AllStations") {
-            let service = AllStationsService(client: client, apikey: apiKey)
+            let service = AllStationsService(client: client)
             let result = try await service.getAllStations()
             let countryTitle = result.countries?.first?.title ?? "nil"
             Self.logger.info("7. AllStations: \(countryTitle, privacy: .public)")
         }
         
         await executeRequest("8. Copyright") {
-            let service = CopyrightService(client: client, apikey: apiKey)
+            let service = CopyrightService(client: client)
             let result = try await service.getCopyright()
             let text = result.copyright?.text ?? "nil"
             Self.logger.info("8. Copyright: \(text, privacy: .public)")
@@ -138,6 +140,7 @@ struct ContentView: View {
 }
 
 // MARK: - Preview
+
 #Preview {
     ContentView()
 }

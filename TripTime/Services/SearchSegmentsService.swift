@@ -1,5 +1,4 @@
 import OpenAPIRuntime
-import OpenAPIURLSession
 
 typealias Segments = Components.Schemas.Segments
 
@@ -7,22 +6,12 @@ protocol SearchSegmentsServiceProtocol {
     func getSchedualBetweenStations(from: String, to: String, date: String?) async throws -> Segments
 }
 
-final class SearchSegmentsService: SearchSegmentsServiceProtocol {
-    
-    // MARK: - Private Properties
-    private let client: Client
-    private let apikey: String
-    
-    // MARK: - Initialization
-    init(client: Client, apikey: String) {
-        self.client = client
-        self.apikey = apikey
-    }
+final class SearchSegmentsService: APIService, SearchSegmentsServiceProtocol {
     
     // MARK: - SearchSegmentsServiceProtocol
+    
     func getSchedualBetweenStations(from: String, to: String, date: String? = nil) async throws -> Segments {
         let response = try await client.getSchedualBetweenStations(query: .init(
-            apikey: apikey,
             from: from,
             to: to,
             date: date
@@ -30,4 +19,3 @@ final class SearchSegmentsService: SearchSegmentsServiceProtocol {
         return try response.ok.body.json
     }
 }
-
