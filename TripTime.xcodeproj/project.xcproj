@@ -10,6 +10,27 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/apple/swift-openapi-generator",
+      "version": {
+        "up-to-next-major-version": "1.14.4",
+      },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/apple/swift-openapi-runtime/",
+      "version": {
+        "up-to-next-major-version": "1.13.4",
+      },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/apple/swift-openapi-urlsession",
+      "version": {
+        "up-to-next-major-version": "1.4.0",
+      },
+    },
+  ],
   "files": [
     { "kind": "folder", "path": "TripTime", "target-membership": [ "TripTime" ] },
     {
@@ -26,10 +47,24 @@
       "id": "5E8179B330B9BEE4007127FB",
       "product": "Products/TripTime.app",
       "product-type": "application",
+      "dependencies": [
+        { "kind": "package", "package": "swift-openapi-generator", "product-name": "OpenAPIGenerator", "product-type": "build-tool-plugin" },
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
         "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "swift-openapi-runtime",
+          "product-name": "OpenAPIRuntime",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "swift-openapi-urlsession",
+          "product-name": "OpenAPIURLSession",
+          "build-phase": { "build-phase": "frameworks" },
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
@@ -42,8 +77,8 @@
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
-        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
-        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait",
+        "IPHONEOS_DEPLOYMENT_TARGET": "17.0",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
           "@executable_path/Frameworks",
@@ -52,8 +87,11 @@
         "PRODUCT_BUNDLE_IDENTIFIER": "ru.frenties.TripTime",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
+        "SUPPORTS_MACCATALYST": "NO",
+        "SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD": "NO",
+        "SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD": "NO",
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
-        "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "5.0",
