@@ -24,7 +24,7 @@ struct SearchBarView: View {
                 Button {
                     text = ""
                 } label: {
-                    Image(systemName: "xmark.circle.fill")
+                    Image(AppConstants.SystemIcons.clearText)
                         .foregroundStyle(Color(.grayUniversal))
                 }
             }

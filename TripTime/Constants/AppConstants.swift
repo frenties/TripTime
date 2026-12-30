@@ -107,4 +107,13 @@ enum AppConstants {
         static let storiesPlaceholderTitle = "Сторис"
         
     }
+    
+    // MARK: - SystemIcons
+    enum SystemIcons {
+        static let chevronLeft = "chevron.left"
+        static let chevronRight = "chevron.right"
+        static let clearText = "xmark.circle.fill"
+        static let checkmark = "checkmark"
+    }
+
 }

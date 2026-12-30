@@ -46,7 +46,7 @@ struct FilterView: View {
                 Button {
                     router.pop()
                 } label: {
-                    Image(systemName: "chevron.left")
+                    Image(AppConstants.SystemIcons.chevronLeft)
                         .foregroundStyle(Color(.blackDay))
                 }
             }
@@ -140,7 +140,7 @@ struct FilterView: View {
                 )
             
             if isSelected {
-                Image(systemName: "checkmark")
+                Image(AppConstants.SystemIcons.checkmark)
                     .font(.system(size: AppConstants.UI.checkmarkFontSize, weight: .bold))
                     .foregroundStyle(Color(.whiteUniversal))
             }

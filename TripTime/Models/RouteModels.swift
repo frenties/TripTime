@@ -38,33 +38,33 @@ enum DepartureTimeSlot: String, CaseIterable, Identifiable, Hashable {
     var title: String {
         switch self {
         case .morning:
-            return AppConstants.Strings.morningTimeOption
+            AppConstants.Strings.morningTimeOption
         case .day:
-            return AppConstants.Strings.dayTimeOption
+            AppConstants.Strings.dayTimeOption
         case .evening:
-            return AppConstants.Strings.eveningTimeOption
+            AppConstants.Strings.eveningTimeOption
         case .night:
-            return AppConstants.Strings.nightTimeOption
+            AppConstants.Strings.nightTimeOption
         }
     }
     
     func matches(hour: Int) -> Bool {
         switch self {
         case .morning:
-            return (6..<12).contains(hour)
+            (6..<12).contains(hour)
         case .day:
-            return (12..<18).contains(hour)
+            (12..<18).contains(hour)
         case .evening:
-            return (18..<24).contains(hour)
+            (18..<24).contains(hour)
         case .night:
-            return (0..<6).contains(hour)
+            (0..<6).contains(hour)
         }
     }
 }
 
 struct TripFilter: Equatable, Hashable {
     var selectedTimeSlots: Set<DepartureTimeSlot> = []
-    var showTransfers: Bool? = nil
+    var showTransfers: Bool?
     
     var isEmpty: Bool {
         selectedTimeSlots.isEmpty && showTransfers == nil
@@ -78,18 +78,18 @@ enum AppErrorType: Hashable {
     var title: String {
         switch self {
         case .noInternet:
-            return AppConstants.Strings.noInternetTitle
+            AppConstants.Strings.noInternetTitle
         case .serverError:
-            return AppConstants.Strings.serverErrorTitle
+            AppConstants.Strings.serverErrorTitle
         }
     }
     
     var image: ImageResource {
         switch self {
         case .noInternet:
-            return .noInternet
+                .noInternet
         case .serverError:
-            return .serverError
+                .serverError
         }
     }
 }

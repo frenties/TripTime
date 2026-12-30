@@ -48,7 +48,7 @@ struct StationSelectionView: View {
                 Button {
                     router.pop()
                 } label: {
-                    Image(systemName: "chevron.left")
+                    Image(AppConstants.SystemIcons.chevronLeft)
                         .foregroundStyle(Color(.blackDay))
                 }
             }
@@ -70,7 +70,7 @@ struct StationSelectionView: View {
                             Text(station.title)
                                 .foregroundStyle(Color(.blackDay))
                             Spacer()
-                            Image(systemName: "chevron.right")
+                            Image(AppConstants.SystemIcons.chevronRight)
                                 .font(.system(size: AppConstants.UI.chevronFontSize, weight: .semibold))
                                 .foregroundStyle(Color(.blackDay))
                         }

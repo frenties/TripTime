@@ -43,7 +43,7 @@ struct CarrierListView: View {
                 Button {
                     router.pop()
                 } label: {
-                    Image(systemName: "chevron.left")
+                    Image(AppConstants.SystemIcons.chevronLeft)
                         .foregroundStyle(Color(.blackDay))
                 }
             }
